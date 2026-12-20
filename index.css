@@ -1,0 +1,205 @@
+:root {
+    --bg: #f7edd9;
+    --surface: #DDE4C8;
+    --accent: #5F7A4A;
+    --link: #5F7A4A;
+    --text: #3B2F25;
+    --highlight: #B9714A;
+    --on-accent: #F7EDD9;
+    --glass-solid: rgba(247, 237, 217, 0.9);
+    --glass: rgba(247, 237, 217, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.75);
+    --input-bg: rgba(255, 255, 255, 0.7);
+    --input-text: #3B2F25;
+    --blob1: #cfe0b8;
+    --blob2: #f3d9a4;
+    --blob3: #b9d2a0;
+}
+ 
+@media (prefers-color-scheme: dark){
+    :root {
+         --bg: #0F0B14;
+        --surface: #1E1530;
+        --accent: #6B4BB0;
+        --link: #B9A4E8;
+        --text: #F4E9D2;
+        --highlight: #B9A4E8;
+        --on-accent: #F4E9D2;
+        --glass-solid: rgba(30, 21, 48, 0.92);
+        --glass: rgba(244, 233, 210, 0.08);
+        --glass-border: rgba(244, 233, 210, 0.2);
+        --input-bg: rgba(244, 233, 210, 0.1);
+        --input-text: #F4E9D2;
+        --blob1: #2a1a4a;
+        --blob2: #3a2460;
+        --blob3: #1a1030; 
+    }
+
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 16px 16px 11px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--text);
+    background: 
+        radial-gradient(circle at 15% 10%, var(--blob1) 0, transparent 45%),
+        radial-gradient(circle at 85% 20%, var(--blob2) 0, transparent 40%),
+        radial-gradient(circle at 50% 90%, var(--blob3) 0, transparent 50%),
+        var(--bg);
+    background-attachment: fixed;
+}
+
+main,
+.page-intro {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1, h2 {line-height: 1.2;}
+a {color: var(--link);}
+
+.page-intro {
+    padding: 4px 4px 0;
+    margin-bottom: 16px;
+}
+
+.page-intro::after {
+    content: "";
+    display: block;
+    height: 150px;
+    margin-top: 14px;
+    background: url("images/mount-kenya.webp") 40% 55% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+.glass,
+main > form,
+.navigation {
+    background: var(--glass-solid);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass,
+    main > form,
+    .navigation {
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(14px) saturate(1.6);
+        backdrop-filter: blur(14px) saturate(1.6);
+    }
+}
+
+main > form {
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin: 12px 0 4px;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: var(--input-bg);
+    color: var(--input-text);
+    font-size: 1rem;
+}
+
+button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 16px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:active { transform: scale(0.98);}
+
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--highlight);
+    outline-offset: 2px;
+}
+ul {
+    padding: 0;
+    list-style: none;
+}
+li {
+    margin-bottom: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: var(--glass-solid);
+}
+
+.navigation {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-around;
+    padding: 6px;
+}
+
+.navigation a {
+    flex: 1;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.navigation a:active {
+    background: var(--surface);
+}
+
+footer {
+    padding: 16px 0;
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.page-intro,
+main > * {
+    animation: fade-up 0.6s ease-out both;
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+}

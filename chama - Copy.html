@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="index.css">
+
+    <title>Chama</title>
+</head>
+<body>
+    <header>
+   <h1>Chama Tracker</h1>
+   <p>Record contributions in a few steps</p>
+   </header> 
+   <main>
+   <form id="contribution-form">
+    <label for="member-name">Member name</label>
+    <input type="text" id="member-name" placeholder="eg Ryan" required>
+
+    <label for="amount">Amount(KES)</label>
+    <input type="number" id="amount" placeholder="eg 100" min="">
+    <button type="submit" id="add-btn">Add</button>
+   </form>
+   <p>Total: KES <span id="total">0</span></p>
+   <h2>Member Contributions</h2>
+   <ul id="contribution-list"></ul>
+
+   <a href="index.html">Home</a>
+   <a href="guide.html">Guide</a>
+   <a href="notifications.html">Notifications</a>
+   <a href="weather.html">Weather</a>
+   </main>
+   <footer>Farm Hand | &copy; 2026</footer>
+   <script src="chama.js"></script>
+</body>
+</html>

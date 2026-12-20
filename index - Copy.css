@@ -1,0 +1,23 @@
+body{
+    background-color: blanchedalmond;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: large;
+    
+}
+h1{
+    font-size: larger;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.navigation{
+  background-color: rgb(209, 209, 209);
+  border: 1rem;
+  padding: 0.5px;
+  color: aliceblue;
+
+  
+}
+footer{
+    background-color: rgb(18, 18, 18);
+    font-family: cursive;
+    color: white;
+}
