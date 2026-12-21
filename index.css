@@ -43,7 +43,7 @@ body {
     margin: 0;
     min-height: 100vh;
     padding: 16px 16px 11px;
-    font-family: 'Courier New', Courier, monospace;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif, Courier, monospace;
     font-size: 1.05rem;
     line-height: 1.5;
     color: var(--text);
@@ -76,8 +76,8 @@ a {color: var(--link);}
     height: 150px;
     margin-top: 14px;
     background: url("images/mount-kenya.webp") 40% 55% / cover no-repeat;
-    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
-    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
 }
 
 .glass,
@@ -202,4 +202,93 @@ main > * {
 
 @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; }
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: -16px -16px 16px;
+    padding: 10px 16px;
+    background: var(--glass-solid);
+    border-bottom: 1px solid var(--glass-border);
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .topbar {
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(14px) saturate(1.4);
+        backdrop-filter: blur(14px) saturate(1.4);
+    }
+    .topbar.scrolled {
+        -webkit-backdrop-filter: blur(24px) saturate(1.7);
+        backdrop-filter: blur(24px) saturate(1.7);
+    }
+}
+
+.topbar.scrolled {
+    box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.3);
+}
+
+
+.topbar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+}
+
+.brand {
+    color: var(--text);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.dot {
+    display: none;                 
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--highlight);
+    box-shadow: 0 0 0 2px var(--bg);
+}
+.dot.show { display: block; }
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--highlight));
+    color: var(--on-accent);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 0 0 2px var(--glass-border);
 }
