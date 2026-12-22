@@ -30,7 +30,7 @@ render()
 console.log(total)
 contribution.addEventListener("submit", function(event) {
     event.preventDefault()
-    const nameValue= memberName.value .trim()
+    const nameValue= memberName.value.trim()
     const amountValue= amount.value
     const amountNumber = Number(amountValue)
     if (nameValue==="" || isNaN(amountNumber) || amountNumber <= 0) {
