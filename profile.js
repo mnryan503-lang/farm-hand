@@ -1,6 +1,3 @@
-
-console.log("This is your profile!")
-
 const profileForm = document.getElementById("profile-form")
 const nameInput = document.getElementById("profile-name")
 const countyName = document.getElementById("profile-area")
@@ -9,31 +6,43 @@ const message = document.getElementById("profile-message")
 const summary = document.getElementById("saved-summary")
 
 function showSummary(profileInfo) {
-    summary.textContent = `${profileInfo.name} | ${profileInfo.area} | ${profileInfo.acres} acres`
+    if (!summary) return
+    const county = formatCounty(profileInfo.area)
+    summary.textContent = `${profileInfo.name} | ${county} | ${profileInfo.acres} acres`
 }
 
+if (profileForm) {
+    const savedProfile = getSavedProfile()
 
-const savedProfile = localStorage.getItem("profile")
-
-if (savedProfile) {
-    const profileInfo = JSON.parse(savedProfile)
-    nameInput.value = profileInfo.name
-    countyName.value = profileInfo.area
-    farmSize.value = profileInfo.acres
-    showSummary(profileInfo)
-}
-
-
-profileForm.addEventListener("submit", function(saving) {
-    saving.preventDefault()
-
-    const profileInfo = {
-        name: nameInput.value,
-        area: countyName.value,
-        acres: Number(farmSize.value)
+    if (savedProfile) {
+        nameInput.value = savedProfile.name || ""
+        countyName.value = savedProfile.area || ""
+        farmSize.value = savedProfile.acres || ""
+        showSummary(savedProfile)
     }
 
-    localStorage.setItem("profile", JSON.stringify(profileInfo))
-    message.textContent = "Saved!"
-    showSummary(profileInfo)
-})
+    profileForm.addEventListener("submit", function(event) {
+        event.preventDefault()
+
+        const trimmedName = nameInput.value.trim()
+        const areaValue = countyName.value
+        const acresNumber = Number(farmSize.value)
+
+        if (trimmedName === "" || areaValue === "" || isNaN(acresNumber) || acresNumber <= 0) {
+            message.textContent = "Please enter a valid name, county, and farm size."
+            return
+        }
+
+        const profileInfo = {
+            name: trimmedName,
+            area: areaValue,
+            acres: acresNumber
+        }
+
+        localStorage.setItem("profile", JSON.stringify(profileInfo))
+        message.textContent = "Saved!"
+        showSummary(profileInfo)
+        updateHeaderAvatar()
+        updateNotifDot()
+    })
+}

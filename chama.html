@@ -3,48 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <link rel="stylesheet" href="index.css">
-
-    <title>Chama</title>
+    <link rel="stylesheet" href="index.css">
+    <title>Chama | Farm Hand</title>
 </head>
-<header class="topbar">
-    <a href="index.html" class="brand">Farm Hand</a>
-    <div class="topbar-actions">
-        <a href="notifications.html" class="icon-btn" aria-label="Notifications">🔔<span class="dot" id="notif-dot"></span></span></a>
-        <a href="profile.html" class="avatar" id="avatar" aria-label="My profile"></a>
-    </div>
-    
-
-</header>
 <body>
-    <header class="page-intro">
-   <h1>Chama Tracker</h1>
-   <p>Record contributions in a few steps</p>
-   </header> 
-   <main>
-   <form id="contribution-form">
-    <label for="member-name">Member name</label>
-    <input type="text" id="member-name" placeholder="eg Ryan" required>
+    <header class="topbar">
+        <a href="index.html" class="brand">Farm Hand</a>
+        <div class="topbar-actions">
+            <a href="notifications.html" class="icon-btn" aria-label="Notifications">🔔<span class="dot" id="notif-dot"></span></a>
+            <a href="profile.html" class="avatar" id="avatar" aria-label="My profile"></a>
+        </div>
+    </header>
 
-    <label for="amount">Amount(KES)</label>
-    <input type="number" id="amount" placeholder="eg 100" min="">
-    <button type="submit" id="add-btn">Add</button>
-   </form>
-   <p>Total: KES <span id="total">0</span></p>
-   <h2>Member Contributions</h2>
-   <ul id="contribution-list"></ul>
-   <p>Keep track of member contributions and group spending</p>
-<nav class="navigation">
-   <a href="index.html">Home</a>
-   <a href="guide.html">Guide</a>
-   <a href="weather.html">Weather</a>
-   
-   </nav>
-   </main>
-   <footer>Farm Hand | &copy; 2026</footer>
-   <script src="shared.js"></script>
-   <script src="chama.js"></script>
-    
-   
+    <header class="page-intro">
+        <h1>Chama Tracker</h1>
+        <p>Record contributions in a few steps.</p>
+    </header>
+
+    <main>
+        <form id="contribution-form">
+            <label for="member-name">Member name</label>
+            <input type="text" id="member-name" placeholder="e.g. Ryan" required>
+
+            <label for="amount">Amount (KES)</label>
+            <input type="number" id="amount" placeholder="e.g. 100" min="1" step="any" required>
+            <button type="submit" id="add-btn">Add</button>
+        </form>
+        <p id="chama-message" class="status-msg" role="status"></p>
+        <p>Total: <strong>KES <span id="total">0</span></strong></p>
+        <h2>Member Contributions</h2>
+        <ul id="contribution-list"></ul>
+        <p class="muted">Keep track of member contributions and group spending.</p>
+    </main>
+
+    <nav class="navigation" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="chama.html">Chama</a>
+        <a href="weather.html">Weather</a>
+    </nav>
+
+    <footer>&copy; 2026 | Farm Hand</footer>
+    <script src="shared.js"></script>
+    <script src="chama.js"></script>
 </body>
 </html>

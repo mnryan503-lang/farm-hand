@@ -6,63 +6,58 @@
     <link rel="stylesheet" href="index.css">
     <title>My Profile | Farm Hand</title>
 </head>
-<header class="topbar">
-    <a href="index.html" class="brand">Farm Hand</a>
-    <div class="topbar-actions">
-        <a href="notifications.html" class="icon-btn" aria-label="Notifications">🔔<span class="dot" id="notif-dot"></span></span></a>
-        <a href="profile.html" class="avatar" id="avatar" aria-label="My profile"></a>
-    </div>
-    
-
-</header>
 <body>
+    <header class="topbar">
+        <a href="index.html" class="brand">Farm Hand</a>
+        <div class="topbar-actions">
+            <a href="notifications.html" class="icon-btn" aria-label="Notifications">🔔<span class="dot" id="notif-dot"></span></a>
+            <a href="profile.html" class="avatar" id="avatar" aria-label="My profile"></a>
+        </div>
+    </header>
+
     <header class="page-intro">
         <h1>Profile</h1>
-        <p> Everything about you and your farm in one place</p>
-    
+        <p>Everything about you and your farm in one place.</p>
     </header>
+
     <main>
         <form id="profile-form">
-          <label for="profile-name">Your name</label>
-          <input type="text" id="profile-name" placeholder="name">
+            <label for="profile-name">Your name</label>
+            <input type="text" id="profile-name" placeholder="Name" required>
 
-          <label for="profile-area">Your county</label>
-          <select id="profile-area" required>
-            <option value="">Choose your county</option>
-             <option value="LAIKIPIA">Laikipia</option>
-              <option value="KIAMBU">Kiambu</option>
-               <option value="KISUMU">Kisumu</option>
+            <label for="profile-area">Your county</label>
+            <select id="profile-area" required>
+                <option value="">Choose your county</option>
+                <option value="LAIKIPIA">Laikipia</option>
+                <option value="KIAMBU">Kiambu</option>
+                <option value="KISUMU">Kisumu</option>
                 <option value="NYANDARUA">Nyandarua</option>
-                 <option value="KIRINYAGA">Kirinyaga</option>
-          </select>
-          <label for="profile-acres">Farm size (acres)</label>
-          <input type="number" id="profile-acres" placeholder="land">
+                <option value="KIRINYAGA">Kirinyaga</option>
+            </select>
 
-          <button type="submit">Save</button>
+            <label for="profile-acres">Farm size (acres)</label>
+            <input type="number" id="profile-acres" placeholder="Land size" min="0.01" step="any" required>
+
+            <button type="submit">Save</button>
         </form>
-          <p id="profile-message"></p>
+        <p id="profile-message" class="status-msg" role="status"></p>
 
-        <h2>Saved profile</h2>
-        <p id="saved-summary">Nothing saved yet.</p>
-
-        <a href="index.html">Back Home</a>
+        <section class="glass card">
+            <h2>Saved profile</h2>
+            <p id="saved-summary">Nothing saved yet.</p>
+            <a href="index.html">Back Home</a>
+        </section>
     </main>
 
-
-    <main class="navigation">
-        <nav class="navigation">
-
-        
-   <a href="index.html">Home</a>
-   <a href="guide.html">Guide</a>
-   <a href="chama.html">Chama</a>
-   <a href="weather.html">Weather</a>
+    <nav class="navigation" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="chama.html">Chama</a>
+        <a href="weather.html">Weather</a>
     </nav>
-    </main>
-    <footer> &copy; 2026 | Farm Hand</footer>
 
-    
+    <footer>&copy; 2026 | Farm Hand</footer>
     <script src="shared.js"></script>
-    
+    <script src="profile.js"></script>
 </body>
 </html>

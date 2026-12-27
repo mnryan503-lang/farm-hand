@@ -4,42 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="index.css">
-    <title>FARM HAND</title>
+    <title>Farm Hand</title>
 </head>
-<header class="topbar">
-    <a href="index.html" class="brand">Farm Hand</a>
-    <div class="topbar-actions">
-        <a href="notifications.html" class="icon-btn" aria-label="Notifications">🔔<span class="dot" id="notif-dot"></span></span></a>
-        <a href="profile.html" class="avatar" id="avatar" aria-label="My profile"></a>
-    </div>
-    
-
-</header>
 <body>
+    <header class="topbar">
+        <a href="index.html" class="brand">Farm Hand</a>
+        <div class="topbar-actions">
+            <a href="notifications.html" class="icon-btn" aria-label="Notifications">🔔<span class="dot" id="notif-dot"></span></a>
+            <a href="profile.html" class="avatar" id="avatar" aria-label="My profile"></a>
+        </div>
+    </header>
+
     <header class="page-intro">
         <h1>Farm Hand</h1>
-   <p id="greeting"></p>
-   <p>This will help you with your farming needs and Chamas</p>
+        <p id="greeting"></p>
+        <p>This will help you with your farming needs and Chamas.</p>
     </header>
-     
-   
-    
-    
-     <main class="navigation">
 
-        
-   <a href="index.html">Home</a>
-   <a href="guide.html">Guide</a>
-   <a href="chama.html">Chama</a>
+    <main>
+        <section class="glass card">
+            <h2>Your Farm</h2>
+            <p id="home-profile-summary" class="muted">No profile saved yet.</p>
+            <a href="profile.html">Update profile</a>
+        </section>
 
-   <a href="weather.html">Weather</a>
-   
-     </main>
-  
+        <section class="glass card">
+            <h2>Chama Summary</h2>
+            <p id="home-chama-summary" class="muted">No contributions recorded yet.</p>
+            <a href="chama.html">Open Chama tracker</a>
+        </section>
+    </main>
+
+    <nav class="navigation" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="chama.html">Chama</a>
+        <a href="weather.html">Weather</a>
+    </nav>
+
     <footer>&copy; 2026 | Farm Hand</footer>
     <script src="shared.js"></script>
-    <script src="./index.js"></script>
-     
-    <script src="profile.js"></script>
+    <script src="index.js"></script>
 </body>
 </html>

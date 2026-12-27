@@ -3,35 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <link rel="stylesheet" href="index.css">
-    <title>WEATHER</title>
+    <link rel="stylesheet" href="index.css">
+    <title>Weather | Farm Hand</title>
 </head>
-<header class="topbar">
-    <a href="index.html" class="brand">Farm Hand</a>
-    <div class="topbar-actions">
-        <a href="notifications.html" class="icon-btn" aria-label="Notifications">🔔<span class="dot" id="notif-dot"></span></span></a>
-        <a href="profile.html" class="avatar" id="avatar" aria-label="My profile"></a>
-    </div>
-    
-
-</header>
 <body>
+    <header class="topbar">
+        <a href="index.html" class="brand">Farm Hand</a>
+        <div class="topbar-actions">
+            <a href="notifications.html" class="icon-btn" aria-label="Notifications">🔔<span class="dot" id="notif-dot"></span></a>
+            <a href="profile.html" class="avatar" id="avatar" aria-label="My profile"></a>
+        </div>
+    </header>
+
     <header class="page-intro">
         <h1>Weather Updates</h1>
+        <p>Local conditions and rainfall planning for your county.</p>
     </header>
-     <main class="navigation">
 
-        
-   <a href="index.html">Home</a>
-   <a href="guide.html">Guide</a>
-   <a href="chama.html">chama</a>
-   
+    <main>
+        <section class="glass card">
+            <h2>County Forecast</h2>
+            <p id="weather-county-note" class="muted">Live weather forecasts aren't connected yet.</p>
+            <a href="profile.html">Choose county in Profile</a>
+        </section>
     </main>
-      <footer>Farm Hand | &copy; 2026</footer>
-    
 
+    <nav class="navigation" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="chama.html">Chama</a>
+        <a href="weather.html">Weather</a>
+    </nav>
+
+    <footer>&copy; 2026 | Farm Hand</footer>
     <script src="shared.js"></script>
-    
-   
 </body>
 </html>
