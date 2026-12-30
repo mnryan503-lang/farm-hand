@@ -164,7 +164,7 @@ if (themeBtn && themeIcon) {
             document.documentElement.dataset.theme= next
             updateThemeIcon()
 
-            const radio= document.querySelector(`input[name="theme][value="${next}]`)
+            const radio= document.querySelector(`input[name="theme][value="${next}"]`)
             if (radio) radio.checked=true
         }
     )

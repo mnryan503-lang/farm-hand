@@ -1,7 +1,7 @@
 {
     let saved={}
     try{
-        saved=JSON.parse(localStorage.getItem(settings)) || {}
+        saved=JSON.parse(localStorage.getItem("settings")) || {}
     } catch(error){
     saved={}
     }
