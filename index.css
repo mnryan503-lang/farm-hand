@@ -1,4 +1,5 @@
 :root {
+    color-scheme: light;
     --bg: #f7edd9;
     --surface: #DDE4C8;
     --accent: #5F7A4A;
@@ -15,10 +16,30 @@
     --blob2: #f3d9a4;
     --blob3: #b9d2a0;
 }
- 
-@media (prefers-color-scheme: dark){
-    :root {
-         --bg: #0F0B14;
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0F0B14;
+    --surface: #1E1530;
+    --accent: #6B4BB0;
+    --link: #B9A4E8;
+    --text: #F4E9D2;
+    --highlight: #B9A4E8;
+    --on-accent: #F4E9D2;
+    --glass-solid: rgba(30, 21, 48, 0.92);
+    --glass: rgba(244, 233, 210, 0.08);
+    --glass-border: rgba(244, 233, 210, 0.2);
+    --input-bg: rgba(244, 233, 210, 0.1);
+    --input-text: #F4E9D2;
+    --blob1: #2a1a4a;
+    --blob2: #3a2460;
+    --blob3: #1a1030;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0F0B14;
         --surface: #1E1530;
         --accent: #6B4BB0;
         --link: #B9A4E8;
@@ -32,9 +53,8 @@
         --input-text: #F4E9D2;
         --blob1: #2a1a4a;
         --blob2: #3a2460;
-        --blob3: #1a1030; 
+        --blob3: #1a1030;
     }
-
 }
 * {
     box-sizing: border-box;
@@ -146,6 +166,7 @@ button.icon-btn {
     color: var(--text);
 }
 button.icon-btn svg {
+    display: block;
     width: 22px;
     height: 22px;
 }

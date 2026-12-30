@@ -1,4 +1,4 @@
-const settingsForm= document.getElementById("aettings-form")
+const settingsForm= document.getElementById("settings-form")
 const dataSaverBox= document.getElementById("data-saver")
 const clearDataBtn= document.getElementById("clear-data-btn")
 const settingsMessage= document.getElementById("settings-message")
@@ -15,6 +15,9 @@ function applySettings(settings) {
     const root= document.documentElement
     root.dataset.theme=settings.theme || "auto"
     root.dataset.datasaver= settings.dataSaver ? "on" : "off"
+    if (typeof window.updateThemeIcon === "function") {
+        window.updateThemeIcon()
+    }
 }
 
 const current= readSettings()
