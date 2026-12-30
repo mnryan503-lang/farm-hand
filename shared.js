@@ -123,36 +123,53 @@ function setupTopbarScroll() {
     window.addEventListener("scroll", onScroll, { passive: true })
 }
 
-function renderNotificationsPage() {
-    const list = document.getElementById("notifications-list")
-    if (!list) return
+const themeBtn= document.getElementById("theme-toggle")
+const themeIcon= document.getElementById("theme-icon")
 
-    const alerts = getAppAlerts()
-    list.innerHTML = ""
+if (themeBtn && themeIcon) {
+    const SVG_START= `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hiddn="true">`
+    const MOON = SVG_START + `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
+    const SUN = SVG_START + `<circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
 
-    if (alerts.length === 0) {
-        const li = document.createElement("li")
-        li.className = "muted"
-        li.textContent = "You're all caught up. No new alerts right now."
-        list.appendChild(li)
-        return
-    }
+        const phoneDark= window.matchMedia("(prefers-color-scheme:dark)")
 
-    alerts.forEach(function(alert) {
-        const li = document.createElement("li")
-        const title = document.createElement("strong")
-        title.textContent = alert.title
-        const detail = document.createElement("p")
-        detail.className = "list-detail"
-        detail.textContent = alert.detail
-        const link = document.createElement("a")
-        link.href = alert.href
-        link.textContent = "Open"
-        li.appendChild(title)
-        li.appendChild(detail)
-        li.appendChild(link)
-        list.appendChild(li)
-    })
+        function isDarkNow() {
+            const theme = document.documentElement.dataset.theme
+            if (theme === "dark")return true
+            if (theme === "light")return false
+            return phoneDark.matches
+            
+        }
+        function updateThemeIcon() {
+            const dark= isDarkNow()
+            themeIcon.innerHTML= dark ? SUN : MOON
+            themeBtn.setAttribute("aria-label", dark)
+            
+        }
+        themeBtn.addEventListener("click", function() {
+            const next = isDarkNow() ? "light" : "dark"
+
+            let settings = {}
+            try {
+                settings = JSON.parse(localStorage.getItem("settings")) || {}
+            } catch(error) {
+                settings= {}
+            }
+            settings.theme = next
+            localStorage.setItem("settings", JSON.stringify(settings))
+            document.documentElement.dataset.theme= next
+            updateThemeIcon()
+
+            const radio= document.querySelector(`input[name="theme][value="${next}]`)
+            if (radio) radio.checked=true
+        }
+    )
+    phoneDark.addEventListener("change", updateThemeIcon)
+    updateThemeIcon()
 }
 
 function renderWeatherCountyNote() {
@@ -170,5 +187,4 @@ updateHeaderAvatar()
 updateNotifDot()
 highlightActiveNav()
 setupTopbarScroll()
-renderNotificationsPage()
 renderWeatherCountyNote()
