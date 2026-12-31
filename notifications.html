@@ -23,7 +23,21 @@
         <h1>Notifications</h1>
         <p>Stay in touch with the latest farming news and reminders.</p>
     </header>
+    <main>
+        <form id="reminder-form" class="glass">
+            <label for="reminder-text">To Do List</label>
+            <input type="text" id="reminder-text" placeholder="eg: Spray the beans" maxlength="80" required >
 
+            <label for="reminder-date">Date</label>
+            <input type="date" id="reminder-date" required>
+
+            <button type="submit">Add reminder</button>
+        </form>
+         <h2>Reminders</h2>
+    <ul id="reminder-list"></ul>
+    <p id="reminder-empty" class="empty-note">No reminders yet!</p>
+    <a href="index.html">Back home</a>
+    </main>
     <main>
         <ul id="notifications-list"></ul>
     </main>

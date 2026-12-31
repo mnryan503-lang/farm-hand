@@ -293,6 +293,25 @@ main > * {
 }
 .dot.show { display: block; }
 
+
+#reminder-list li { display: flex; align-items: center; gap: 10px; }
+.reminder-main { flex: 1; min-width: 0; }
+.reminder-main small { display: block; opacity: 0.8; }
+
+.reminder-check {
+    width: 24px;
+    height: 24px;
+    min-height: 0;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+}
+
+li.done .reminder-main span { text-decoration: line-through; opacity: 0.6; }
+li.overdue { border-color: var(--highlight); }
+li.overdue small { color: var(--highlight); font-weight: 700; }
+li.today small { font-weight: 700; }
+.empty-note { opacity: 0.75; }
 .avatar {
     display: grid;
     place-items: center;
