@@ -67,7 +67,7 @@ function renderReminders(){
     const items = sortedReminders()
     reminderEmpty.hidden = items.length > 0
 
-    item.forEach(function(item){
+    items.forEach(function(item){
         const li = document.createElement("li")
         if (item.done){
             li.classList.add("done")
@@ -104,7 +104,7 @@ function renderReminders(){
         li.appendChild(deleteBtn)
         reminderList.appendChild(li)
     })
-}
+ }
 
 
 reminderForm.addEventListener("submit", function(event) {
