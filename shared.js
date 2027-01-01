@@ -86,11 +86,9 @@ function updateNotifDot() {
     }
 
     const seen = localStorage.getItem("farmHandNotifsSeen") === "true"
-    if (alerts.length > 0 && !seen) {
-        dot.classList.add("show")
-    } else {
-        dot.classList.remove("show")
-    }
+    const hasUnreadAlerts = alerts.length > 0 && !seen
+    const hasDueReminders = countDueReminders() > 0
+    dot.classList.toggle("show", hasUnreadAlerts || hasDueReminders)
 }
 
 function getCurrentPageName() {

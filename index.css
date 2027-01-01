@@ -7,6 +7,7 @@
     --text: #3B2F25;
     --highlight: #B9714A;
     --on-accent: #F7EDD9;
+    --notification-dot: #000;
     --glass-solid: rgba(247, 237, 217, 0.9);
     --glass: rgba(247, 237, 217, 0.45);
     --glass-border: rgba(255, 255, 255, 0.75);
@@ -26,6 +27,7 @@
     --text: #F4E9D2;
     --highlight: #B9A4E8;
     --on-accent: #F4E9D2;
+    --notification-dot: #fff;
     --glass-solid: rgba(30, 21, 48, 0.92);
     --glass: rgba(244, 233, 210, 0.08);
     --glass-border: rgba(244, 233, 210, 0.2);
@@ -46,6 +48,7 @@
         --text: #F4E9D2;
         --highlight: #B9A4E8;
         --on-accent: #F4E9D2;
+        --notification-dot: #fff;
         --glass-solid: rgba(30, 21, 48, 0.92);
         --glass: rgba(244, 233, 210, 0.08);
         --glass-border: rgba(244, 233, 210, 0.2);
@@ -309,7 +312,7 @@ main > * {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--highlight);
+    background: var(--notification-dot);
     box-shadow: 0 0 0 2px var(--bg);
 }
 .dot.show { display: block; }
@@ -318,6 +321,18 @@ main > * {
 #reminder-list li { display: flex; align-items: center; gap: 10px; }
 .reminder-main { flex: 1; min-width: 0; }
 .reminder-main small { display: block; opacity: 0.8; }
+
+.delete-btn {
+    width: auto;
+    min-height: 36px;
+    margin: 0;
+    padding: 4px 12px;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+    background: transparent;
+    color: var(--highlight);
+    border: 1px solid var(--glass-border);
+}
 
 .reminder-check {
     width: 24px;
