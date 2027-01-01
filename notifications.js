@@ -48,7 +48,7 @@ function sortedReminders() {
         if (a.done !== b.done) {
             return a.done ? 1: -1
         }
-        return a.date.localCompare(b.date)
+        return a.date.localeCompare(b.date)
     })
 }
 function statusLabel(item,today) {
@@ -89,7 +89,9 @@ function renderReminders(){
         const info = document.createElement("div")
         info.className = "reminder-main"
         const text = document.createElement("span")
-        text.textContent = statusLabel(item, today)
+        text.textContent = item.text
+        const when = document.createElement("small")
+        when.textContent = statusLabel(item, today)
         info.appendChild(text)
         info.appendChild(when)
 
@@ -104,10 +106,9 @@ function renderReminders(){
         li.appendChild(deleteBtn)
         reminderList.appendChild(li)
     })
- }
+}
 
-
-reminderForm.addEventListener("submit", function(event) {
+if (reminderForm && reminderText && reminderDate && reminderList && reminderEmpty) reminderForm.addEventListener("submit", function(event) {
     event.preventDefault()
     const text = reminderText.value.trim()
     const date = reminderDate.value
@@ -118,7 +119,7 @@ reminderForm.addEventListener("submit", function(event) {
     reminders.push({ id: Date.now(), text: text, date: date, done: false })
     saveReminders()
     renderReminders()
-    setupBellDot()
+    updateNotifDot()
 
     reminderForm.reset()
     reminderDate.value = todayString()
@@ -126,7 +127,7 @@ reminderForm.addEventListener("submit", function(event) {
 })
 
 
-reminderList.addEventListener("change", function(event) {
+if (reminderList && reminderEmpty) reminderList.addEventListener("change", function(event) {
     if (!event.target.classList.contains("reminder-check")) {
         return
     }
@@ -138,11 +139,11 @@ reminderList.addEventListener("change", function(event) {
     item.done = event.target.checked
     saveReminders()
     renderReminders()
-    setupBellDot()
+    updateNotifDot()
 })
 
 
-reminderList.addEventListener("click", function(event) {
+if (reminderList && reminderEmpty) reminderList.addEventListener("click", function(event) {
     if (!event.target.classList.contains("delete-btn")) {
         return
     }
@@ -150,9 +151,11 @@ reminderList.addEventListener("click", function(event) {
     reminders = reminders.filter(function(r) { return r.id !== id })
     saveReminders()
     renderReminders()
-    setupBellDot()
+    updateNotifDot()
 })
 
 
-reminderDate.value = todayString()
-renderReminders()
+if (reminderDate && reminderList && reminderEmpty) {
+    reminderDate.value = todayString()
+    renderReminders()
+}
