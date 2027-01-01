@@ -127,7 +127,7 @@ const themeBtn= document.getElementById("theme-toggle")
 const themeIcon= document.getElementById("theme-icon")
 
 if (themeBtn && themeIcon) {
-    const SVG_START= `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hiddn="true">`
+    const SVG_START= `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">`
     const MOON = SVG_START + `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
     const SUN = SVG_START + `<circle cx="12" cy="12" r="5"/>
         <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
@@ -135,21 +135,22 @@ if (themeBtn && themeIcon) {
         <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
         <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
 
-        const phoneDark= window.matchMedia("(prefers-color-scheme:dark)")
+        const phoneDark= window.matchMedia("(prefers-color-scheme: dark)")
 
         function isDarkNow() {
             const theme = document.documentElement.dataset.theme
             if (theme === "dark")return true
             if (theme === "light")return false
             return phoneDark.matches
-            
         }
         function updateThemeIcon() {
             const dark= isDarkNow()
+            const label = dark ? "Switch to light theme" : "Switch to dark theme"
             themeIcon.innerHTML= dark ? SUN : MOON
-            themeBtn.setAttribute("aria-label", dark)
-            
+            themeBtn.setAttribute("aria-label", label)
+            themeBtn.title = label
         }
+        window.updateThemeIcon = updateThemeIcon
         themeBtn.addEventListener("click", function() {
             const next = isDarkNow() ? "light" : "dark"
 
@@ -164,7 +165,7 @@ if (themeBtn && themeIcon) {
             document.documentElement.dataset.theme= next
             updateThemeIcon()
 
-            const radio= document.querySelector(`input[name="theme][value="${next}"]`)
+            const radio= document.querySelector(`input[name="theme"][value="${next}"]`)
             if (radio) radio.checked=true
         }
     )
@@ -188,5 +189,3 @@ updateNotifDot()
 highlightActiveNav()
 setupTopbarScroll()
 renderWeatherCountyNote()
-isDarkNow()
-updateThemeIcon()
